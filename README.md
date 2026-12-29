@@ -1,0 +1,55 @@
+# devops-journal
+
+Catatan belajar **DevOps & backend** — terbuka, pendek, satu konsep per catatan.
+
+Format tiap catatan: **1 konsep + snippet + error yang dipecahkan**, cukup ditulis
+10–15 menit. Bahannya dari kuliah, roadmap DevOps, atau kerjaan sehari-hari.
+
+## Isi repo
+
+| Path | Fungsi |
+|---|---|
+| [`notes/`](notes/) | Catatan: `YYYY-MM-DD-<slug>.md` |
+| [`notes/_template.md`](notes/_template.md) | Template catatan baru |
+| [`scripts/journal.ps1`](scripts/journal.ps1) | Helper: cek git → commit → `pull --rebase` → push |
+| [`journal.cmd`](journal.cmd) | Pembungkus cepat untuk PowerShell/cmd |
+| [`.githooks/pre-commit`](.githooks/pre-commit) | Cek otomatis sebelum commit (rahasia, `.env`, file besar, `diff --check`) |
+
+## Cara pakai
+
+```powershell
+# 1. tulis catatan baru dari notes/_template.md -> notes/YYYY-MM-DD-<slug>.md
+# 2. commit + push lewat helper:
+.\journal.cmd "note: git 4 lapis"
+
+# atau panggil script langsung:
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\journal.ps1 -Message "note: git 4 lapis"
+```
+
+Urutan yang dijalankan helper sebelum commit:
+
+1. `git status --short --branch`
+2. cek branch (tidak detached)
+3. `git diff --check` (whitespace / conflict marker)
+4. `git add -A`
+5. cek perubahan ter-stage: `git diff --cached --check`, file terlarang (`.env`, `*.key`, `*.pem`, kunci SSH), file > 1 MB, dan pola rahasia (token GitHub/AWS/OpenAI/Google/Slack, private key, assignment password/secret)
+6. `git diff --cached --stat`
+7. `git commit -m "<pesan>"`
+8. `git fetch` → `git pull --rebase` → `git push -u origin HEAD`
+
+Hook `.githooks/pre-commit` menjalankan scan yang sama, jadi `git commit` manual
+pun tetap dicek. Jangan pakai `--no-verify` untuk melewati cek.
+
+## Aturan catatan
+
+- Satu catatan = satu konsep. Judul jelas, tanggal di nama file.
+- Snippet harus bisa dijalankan ulang; jangan taruh token/password asli — pakai
+  placeholder (`<token>`, `GANTI_INI`).
+- Bagian "Error yang dipecahkan" wajib: gejala, penyebab, solusi.
+- Catatan baru → tambahkan baris di tabel Daftar catatan di bawah.
+
+## Daftar catatan
+
+| Tanggal | Topik |
+|---|---|
+| 2026-12-29 | [Git 4 Lapis: Working Directory → Staging → Local Repo → Remote](notes/2026-12-29-git-empat-lapis.md) |

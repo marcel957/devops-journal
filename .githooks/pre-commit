@@ -1,0 +1,4 @@
+#!/bin/sh
+# Cek sebelum commit: scan staged yang sama dengan scripts/journal.ps1
+root="$(git rev-parse --show-toplevel)"
+exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$root/scripts/journal.ps1" -CheckStaged
