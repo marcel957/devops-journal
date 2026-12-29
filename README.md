@@ -53,3 +53,4 @@ pun tetap dicek. Jangan pakai `--no-verify` untuk melewati cek.
 | Tanggal | Topik |
 |---|---|
 | 2026-12-29 | [Git 4 Lapis: Working Directory → Staging → Local Repo → Remote](notes/2026-12-29-git-empat-lapis.md) |
+| 2026-12-29 | [Install Windows 10 di VMware Workstation 16 (Easy Install)](notes/2026-12-29-instalasi-win10-vmware.md) |
