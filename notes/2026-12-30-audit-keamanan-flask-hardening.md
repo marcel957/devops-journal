@@ -44,15 +44,15 @@ limiter = Limiter(get_remote_address, app=app, default_limits=[])
 
 ## Error yang dipecahkan
 
-**Gejala:** dua transaksi paralel untuk produk stok 1 — satu request 201, satu 400 di SQLite, tapi di MySQL satu WorkerError 500 (lock) dan satu `201`; dua perencanaan terpisah sama-sama memilih `TRX-001` (MAX-scan sebelum commit) → `IntegrityError` bila kepotong jadi dua baris.
+**Gejala:** peninjauan sumber menemukan pengecekan dan perubahan stok terpisah. Efek persis transaksi konkuren pada MySQL belum divalidasi.
 
 **Penyebab:** stok dicek dengan `SELECT`, dipotong di objek ORM, commit belakangan. Dua request membaca nilai yang sama sebelum salah satunya commit.
 
-**Solusi:** pindahkan cek + potong ke satu `UPDATE ... WHERE stok >= n`, jalankan dalam satu transaksi dengan `SELECT ... FOR UPDATE` di baris produk, dan biarkan unique constraint `kode` menjadi arbiter kode unik (retry sekali bila `IntegrityError`).
+**Solusi yang diusulkan:** gunakan pengurangan stok bersyarat dalam transaksi database yang sama dengan penyimpanan struk. Untuk kode struk, gunakan nomor yang dialokasikan database dan pertahankan constraint unik.
 
 ## Catatan
 
-- Log: 30 tebakan login → semuanya `401`, tidak ada `429` → tanda rate limit tidak ada.
-- `POST /login?username=...&password=...` → `200`: kredensial bocor ke access log (Gunicorn `--access-logfile -`).
-- Endpoint bisnis sudah 401 tanpa token (kontrol positif OK), token lama gugur setelah ganti password (kontrol OK).
+- Kode login tidak menerapkan rate limit; kontrol reverse proxy belum diperiksa. Pada deployment dengan beberapa worker, pembatasan perlu memakai state bersama atau diterapkan di gateway tepercaya.
+- Opsi pengiriman kredensial melalui URL menimbulkan risiko pencatatan di access log. Tidak ada bukti bahwa kredensial pengguna telah tercatat atau bocor.
+- Kode endpoint bisnis memeriksa token dan perubahan password membatalkan token lama lewat pemeriksaan versi kredensial.
 - Cek di repo RTK: checksum `rtk-proxy` diverifikasi sebelum unpack — pola yang sama bisa dipakai untuk imej/artifact lain.

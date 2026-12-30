@@ -58,3 +58,4 @@ pun tetap dicek. Jangan pakai `--no-verify` untuk melewati cek.
 | 2026-12-30 | [Token Bearer Stateless: Ganti Password = Token Lama Gugur Tanpa Tabel Session](notes/2026-12-30-token-bearer-flask-itsdangerous.md) |
 | 2026-12-30 | [`.env` Tidak Ter-push: Buktikan Dulu, Baru Kunci dengan `.gitignore`](notes/2026-12-30-gitignore-env-tidak-terpush.md) |
 | 2026-12-30 | [Hardening API Flask: Rate Limit Login, Masker Rahasia, Stok Atomik](notes/2026-12-30-audit-keamanan-flask-hardening.md) |
+| 2026-12-30 | [Isolasi Database E2E Playwright dari Data Development](notes/2026-12-30-isolasi-database-e2e-playwright.md) |
