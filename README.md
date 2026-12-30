@@ -56,3 +56,4 @@ pun tetap dicek. Jangan pakai `--no-verify` untuk melewati cek.
 | 2026-12-29 | [Install Windows 10 di VMware Workstation 16 (Easy Install)](notes/2026-12-29-instalasi-win10-vmware.md) |
 | 2026-12-29 | [Docker Multi-Stage + Compose: API dan PostgreSQL Baru Jalan Setelah Keduanya Sehat](notes/2026-12-29-docker-compose-papibros.md) |
 | 2026-12-30 | [Token Bearer Stateless: Ganti Password = Token Lama Gugur Tanpa Tabel Session](notes/2026-12-30-token-bearer-flask-itsdangerous.md) |
+| 2026-12-30 | [`.env` Tidak Ter-push: Buktikan Dulu, Baru Kunci dengan `.gitignore`](notes/2026-12-30-gitignore-env-tidak-terpush.md) |
