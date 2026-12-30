@@ -59,4 +59,5 @@ pun tetap dicek. Jangan pakai `--no-verify` untuk melewati cek.
 | 2026-12-30 | [`.env` Tidak Ter-push: Buktikan Dulu, Baru Kunci dengan `.gitignore`](notes/2026-12-30-gitignore-env-tidak-terpush.md) |
 | 2026-12-30 | [Hardening API Flask: Rate Limit Login, Masker Rahasia, Stok Atomik](notes/2026-12-30-audit-keamanan-flask-hardening.md) |
 | 2026-12-30 | [Vercel: `vercel.json` Ketat, Kalau `functions` Gagal Cocok yang Ke-deploy Cuma Statis](notes/2026-12-30-vercel-deploy-frontend-statis-tanpa-api-function.md) |
+| 2026-12-30 | [Supabase CLI Role: `SET ROLE postgres` untuk DDL yang Ditolak `cli_login_postgres`](notes/2026-12-30-supabase-pooler-vercel-function-set-role.md) |
 | 2026-12-30 | [Isolasi Database E2E Playwright dari Data Development](notes/2026-12-30-isolasi-database-e2e-playwright.md) |
